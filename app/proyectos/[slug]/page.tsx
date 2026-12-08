@@ -120,7 +120,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
           </div>
 
           {/* Funcionalidades + Tecnologías */}
-          <div className="mt-5 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+          <div className={project.tech.length > 0 ? "mt-5 grid gap-5 lg:grid-cols-[1.4fr_1fr]" : "mt-5 grid gap-5"}>
             <Reveal className="h-full">
               <section aria-labelledby="features-title" className="glass hairline-top h-full rounded-3xl p-6 sm:p-8">
                 <h2 id="features-title" className="text-xl font-semibold text-fg">
@@ -136,6 +136,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
                 </ul>
               </section>
             </Reveal>
+            {project.tech.length > 0 && (
             <Reveal delay={0.06} className="h-full">
               <section aria-labelledby="tech-title" className="glass hairline-top h-full rounded-3xl p-6 sm:p-8">
                 <h2 id="tech-title" className="flex items-center gap-2 text-xl font-semibold text-fg">
@@ -150,6 +151,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
                 </ul>
               </section>
             </Reveal>
+            )}
           </div>
 
           {/* Próximas etapas (planificado, no implementado) */}

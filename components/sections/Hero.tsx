@@ -62,7 +62,7 @@ export function Hero() {
       ref={ref}
       id="inicio"
       aria-label="Presentación"
-      className="relative flex min-h-[100svh] items-end overflow-hidden pb-16 pt-[max(38svh,17rem)] lg:items-center lg:pb-20 lg:pt-24"
+      className="relative flex min-h-[100svh] items-end overflow-hidden pb-16 pt-[max(48svh,21rem)] lg:items-center lg:pb-20 lg:pt-24"
     >
       {/* Objeto 3D: arriba del texto en móvil/tablet, columna derecha en desktop */}
       <motion.div

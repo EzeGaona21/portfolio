@@ -84,7 +84,31 @@ function Visual({ kind, accent }: { kind: Project["visual"]; accent: string }) {
       return <Pharma accent={accent} />;
     case "sports":
       return <Sports accent={accent} />;
+    case "construction":
+      return <Blocks accent={accent} />;
   }
+}
+
+function Blocks({ accent }: { accent: string }) {
+  const rows = [5, 4, 3, 2];
+  return (
+    <g>
+      {rows.map((n, r) =>
+        Array.from({ length: n }, (_, i) => (
+          <rect
+            key={`${r}-${i}`}
+            x={200 - (n * 44) / 2 + i * 44 + 2}
+            y={190 - (r + 1) * 30}
+            width={40}
+            height={26}
+            rx={4}
+            fill={accent}
+            opacity={0.35 + r * 0.15}
+          />
+        )),
+      )}
+    </g>
+  );
 }
 
 function Sports({ accent }: { accent: string }) {

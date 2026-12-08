@@ -1,3 +1,4 @@
+import { OtherProjects } from "@/components/sections/OtherProjects";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -29,6 +30,8 @@ export function Projects() {
             </li>
           ))}
         </ul>
+
+        <OtherProjects />
       </Container>
     </section>
   );

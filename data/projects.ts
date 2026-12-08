@@ -15,8 +15,8 @@
  *  - El orden del array define el orden en la página.
  */
 
-export type ProjectVisual = "analytics" | "neural" | "fitness" | "pharma" | "sports";
-export type ProjectMockupKind = "analytics" | "fitness" | "pharma" | "sports";
+export type ProjectVisual = "analytics" | "neural" | "fitness" | "pharma" | "sports" | "construction";
+export type ProjectMockupKind = "analytics" | "fitness" | "pharma" | "sports" | "construction";
 
 export type ProjectImage = {
   src: string;
@@ -277,6 +277,96 @@ export const projects: Project[] = [
     mockup: "pharma",
     visual: "pharma",
     accent: "#34d399",
+  },
+  {
+    slug: "hammer",
+    title: "Hammer",
+    shortTitle: "Hammer",
+    category: "Sistema de gestión · IA · Proyecto académico",
+    summary:
+      "Sistema para que los proveedores de materiales de construcción gestionen su negocio, con inteligencia artificial para optimizar y automatizar procesos del día a día.",
+    problem:
+      "Los proveedores de materiales de construcción manejan muchos productos, clientes y operaciones diarias, y gran parte de ese trabajo suele hacerse de forma manual.",
+    objective:
+      "Brindar un sistema de gestión para el negocio que incorpore inteligencia artificial para optimizar y automatizar tareas del día a día.",
+    features: [
+      "Gestión del negocio de un proveedor de materiales de construcción.",
+      "Inteligencia artificial aplicada para optimizar y automatizar procesos del día a día.",
+    ],
+    // ⚠️ COMPLETAR: tecnologías utilizadas (no figuran en el CV).
+    tech: [],
+    links: { github: "", demo: "" },
+    images: [],
+    mockup: "construction",
+    visual: "construction",
+    accent: "#f59e0b",
+  },
+];
+
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  OTROS PROYECTOS — tarjetas compactas (datos del CV)
+ * ─────────────────────────────────────────────────────────────
+ *  visual: ilustración de ejemplo (components/mockups/MiniMockups.tsx).
+ *  github: dejalo en "" si el repositorio no es público.
+ */
+export type OtherProjectVisual = "desktop-app" | "auth" | "tasks" | "notebook" | "automation";
+
+export type OtherProject = {
+  id: string;
+  title: string;
+  description: string;
+  tech: string[];
+  visual: OtherProjectVisual;
+  accent: string;
+  github: string;
+};
+
+export const otherProjects: OtherProject[] = [
+  {
+    id: "ilib",
+    title: "iLib",
+    description: "Aplicación de escritorio desarrollada en Java, con interfaz Swing y base de datos MySQL.",
+    tech: ["Java", "MySQL", "Swing"],
+    visual: "desktop-app",
+    accent: "#f97316",
+    github: "",
+  },
+  {
+    id: "login-seguro",
+    title: "Login seguro",
+    description: "Sistema de autenticación con Spring Boot, Spring Security y persistencia con JPA.",
+    tech: ["Spring Boot", "Spring Security", "JPA"],
+    visual: "auth",
+    accent: "#6db33f",
+    github: "",
+  },
+  {
+    id: "gestor-tareas",
+    title: "Gestor de Tareas",
+    description: "Aplicación de escritorio para organizar tareas, con interfaz en Tkinter y persistencia en SQLite.",
+    tech: ["Python", "Tkinter", "SQLite"],
+    visual: "tasks",
+    accent: "#3b82f6",
+    github: "",
+  },
+  {
+    id: "analisis-exploratorio",
+    title: "Análisis exploratorio de datos",
+    description: "Exploración, limpieza y visualización de datos con pandas y matplotlib en notebooks de Jupyter.",
+    tech: ["pandas", "matplotlib", "Jupyter"],
+    visual: "notebook",
+    accent: "#f37626",
+    github: "",
+  },
+  {
+    id: "app-inventor-n8n",
+    title: "App Inventor + n8n",
+    description: "App móvil hecha con App Inventor que envía datos a flujos de n8n mediante webhooks y los registra en Google Sheets.",
+    tech: ["App Inventor", "n8n", "Webhooks", "Google Sheets"],
+    visual: "automation",
+    accent: "#ff6d5a",
+    github: "",
   },
 ];
 

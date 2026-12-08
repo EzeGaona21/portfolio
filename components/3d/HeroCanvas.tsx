@@ -3,7 +3,7 @@
 import { AdaptiveDpr, PerformanceMonitor } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useState } from "react";
-import { CoreObject } from "@/components/3d/CoreObject";
+import { ComputerScene } from "@/components/3d/ComputerScene";
 
 type Props = {
   quality: "low" | "high";
@@ -23,8 +23,8 @@ export default function HeroCanvas({ quality, active, onReady }: Props) {
     <Canvas
       dpr={[1, dpr]}
       frameloop={active ? "always" : "never"}
-      camera={{ position: [0, 0, 6.2], fov: 42 }}
-      gl={{ antialias: quality === "high", alpha: true, powerPreference: "high-performance" }}
+      camera={{ position: [0, 0.35, 8.4], fov: 34 }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ pointerEvents: "none" }}
       onCreated={() => requestAnimationFrame(() => onReady?.())}
     >
@@ -34,7 +34,7 @@ export default function HeroCanvas({ quality, active, onReady }: Props) {
         flipflops={3}
       >
         <AdaptiveDpr pixelated={false} />
-        <CoreObject quality={quality} />
+        <ComputerScene quality={quality} />
       </PerformanceMonitor>
     </Canvas>
   );
