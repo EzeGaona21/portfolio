@@ -33,7 +33,7 @@ export const skillCategories: SkillCategory[] = [
     description: "Interfaces web y aplicaciones móviles.",
     icon: "frontend",
     skills: [
-      { name: "Next.js", usedIn: ["Nexora", "Análisis de Ventas PyMEs"] },
+      { name: "Next.js", usedIn: ["Nexora", "Análisis de Ventas PyMEs", "CanchaHub"] },
       { name: "Kotlin", usedIn: ["GymPro"] },
     ],
   },

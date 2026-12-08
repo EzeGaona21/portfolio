@@ -10,11 +10,14 @@
  *    Siempre se rotula como "Concepto visual" y lleva marca de agua;
  *    nunca se presenta como captura.
  *  - Portada: captura real > mockup conceptual > ilustración generativa.
+ *    Con `cover: "concept"` se prioriza el mockup aunque haya capturas.
+ *  - status / roadmap: estado del desarrollo y etapas planificadas
+ *    (se muestran separadas de las funcionalidades implementadas).
  *  - El orden del array define el orden en la página.
  */
 
-export type ProjectVisual = "analytics" | "neural" | "fitness" | "pharma";
-export type ProjectMockupKind = "analytics" | "fitness" | "pharma";
+export type ProjectVisual = "analytics" | "neural" | "fitness" | "pharma" | "sports";
+export type ProjectMockupKind = "analytics" | "fitness" | "pharma" | "sports";
 
 export type ProjectImage = {
   src: string;
@@ -42,6 +45,12 @@ export type Project = {
   images: ProjectImage[];
   /** Mockup conceptual opcional (se rotula como concepto, no como captura). */
   mockup?: ProjectMockupKind;
+  /** Portada preferida. Por defecto: captura real si existe. */
+  cover?: "screenshot" | "concept";
+  /** Estado del desarrollo (ej. "Fase 1 · En desarrollo"). */
+  status?: string;
+  /** Funcionalidades planificadas, todavía no implementadas. */
+  roadmap?: string[];
   /** Ilustración generativa usada como portada si no hay captura ni mockup. */
   visual: ProjectVisual;
   /** Color de acento (hex) para la portada y detalles. */
@@ -95,10 +104,102 @@ export const projects: Project[] = [
     ],
     tech: ["Next.js", "Inteligencia artificial", "Tecnologías web"],
     links: { github: "", demo: "https://nexora-app-ai.vercel.app" },
-    images: [],
+    images: [
+      {
+        src: "/projects/nexora-portada.png",
+        alt: "Landing de Nexora: gestión de ventas para comercios",
+        width: 1352,
+        height: 641,
+      },
+      {
+        src: "/projects/nexora-dashboard.png",
+        alt: "Dashboard con facturación, ventas, ticket promedio y margen (comercio de demostración)",
+        width: 1352,
+        height: 641,
+      },
+      {
+        src: "/projects/nexora-asistente-ia.png",
+        alt: "NEXORA AI: asistente que consulta ventas, stock y gastos antes de responder",
+        width: 1352,
+        height: 641,
+      },
+      {
+        src: "/projects/nexora-predicciones.png",
+        alt: "Predicciones de ventas con rango probable y precisión medida",
+        width: 1352,
+        height: 641,
+      },
+      {
+        src: "/projects/nexora-dia-comercio.png",
+        alt: "Sección “Un día en tu comercio”: ventas del día, stock y últimas ventas",
+        width: 1352,
+        height: 641,
+      },
+    ],
     visual: "neural",
     accent: "#8b5cf6",
     featured: true,
+  },
+  {
+    slug: "canchahub",
+    title: "CanchaHub",
+    shortTitle: "CanchaHub",
+    category: "Plataforma web · Deportes",
+    summary:
+      "Plataforma para encontrar y reservar canchas de fútbol y pádel, armar partidos e invitar jugadores. La primera fase incluye el inicio, el buscador de canchas con filtros y la autenticación.",
+    problem:
+      "Encontrar una cancha disponible y completar un partido suele depender de llamadas, mensajes y grupos dispersos, sin una forma simple de comparar opciones por zona, precio, horario o comodidades.",
+    objective:
+      "Centralizar en una sola plataforma la búsqueda y reserva de canchas y la organización de partidos con otros jugadores.",
+    features: [
+      "Inicio con buscador por deporte, barrio o ciudad, fecha y horario.",
+      "Buscador de canchas con filtros por deporte, precio máximo por hora, tipo de cancha, comodidades (techada, iluminación, vestuarios, estacionamiento) y puntuación mínima.",
+      "Ordenamiento por recomendadas, más cercanas, más baratas y mejor puntuadas.",
+      "Vista previa de partidos disponibles con nivel, cupos y jugadores faltantes; complejos destacados y canchas cercanas.",
+      "Formularios de ingreso y registro con validación (React Hook Form + Zod).",
+      "Diseño responsive con navegación inferior en móvil, modo claro/oscuro y estados de carga.",
+      "Dataset de demostración: complejos, canchas, jugadores y partidos.",
+    ],
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+      "React Hook Form",
+      "Zod",
+      "TanStack Query",
+      "Supabase (en integración)",
+    ],
+    status: "Fase 1 · En desarrollo",
+    roadmap: [
+      "Conexión de autenticación con Supabase Auth.",
+      "Página de complejo con galería y reseñas.",
+      "Sistema de horarios y flujo de reserva.",
+      "Creación y detalle de partidos con jugadores.",
+      "Perfil de usuario, reputación y dashboard personal.",
+      "Panel de administración de complejos con estadísticas.",
+      "Notificaciones.",
+    ],
+    links: { github: "", demo: "" },
+    images: [
+      {
+        src: "/projects/canchahub-inicio.png",
+        alt: "Inicio de CanchaHub con el buscador de canchas",
+        width: 1352,
+        height: 641,
+      },
+      {
+        src: "/projects/canchahub-partidos.png",
+        alt: "Partidos disponibles con nivel, cupos y precio por jugador (datos de demostración)",
+        width: 1352,
+        height: 641,
+      },
+    ],
+    mockup: "sports",
+    cover: "concept",
+    visual: "sports",
+    accent: "#6d7bff",
   },
   {
     slug: "gympro",

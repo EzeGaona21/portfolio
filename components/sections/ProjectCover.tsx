@@ -7,6 +7,7 @@ import { cn, hexToRgbChannels, seededRandom } from "@/lib/utils";
 export type CoverKind = "screenshot" | "concept" | "illustration";
 
 export function getCoverKind(project: Project): CoverKind {
+  if (project.cover === "concept" && project.mockup) return "concept";
   if (project.images.length > 0) return "screenshot";
   if (project.mockup) return "concept";
   return "illustration";
@@ -105,7 +106,22 @@ function Visual({ kind, accent }: { kind: Project["visual"]; accent: string }) {
       return <Fitness accent={accent} />;
     case "pharma":
       return <Pharma accent={accent} />;
+    case "sports":
+      return <Sports accent={accent} />;
   }
+}
+
+function Sports({ accent }: { accent: string }) {
+  return (
+    <g fill="none" stroke={accent} strokeWidth={2} strokeOpacity={0.8}>
+      <rect x={60} y={45} width={280} height={160} rx={6} />
+      <line x1={200} y1={45} x2={200} y2={205} />
+      <circle cx={200} cy={125} r={28} />
+      <rect x={60} y={90} width={40} height={70} />
+      <rect x={300} y={90} width={40} height={70} />
+      <circle cx={240} cy={150} r={7} fill="#e8ebf4" stroke="none" />
+    </g>
+  );
 }
 
 function Panel({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {

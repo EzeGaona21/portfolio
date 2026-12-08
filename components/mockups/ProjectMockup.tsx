@@ -1,6 +1,7 @@
 import { AnalyticsMockup } from "@/components/mockups/AnalyticsMockup";
 import { FitnessMockup } from "@/components/mockups/FitnessMockup";
 import { PharmaMockup } from "@/components/mockups/PharmaMockup";
+import { SportsMockup } from "@/components/mockups/SportsMockup";
 import type { ProjectMockupKind } from "@/data/projects";
 
 /** Renderiza el mockup conceptual de un proyecto. */
@@ -12,5 +13,7 @@ export function ProjectMockup({ kind }: { kind: ProjectMockupKind }) {
       return <FitnessMockup />;
     case "pharma":
       return <PharmaMockup />;
+    case "sports":
+      return <SportsMockup />;
   }
 }

@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink, Layers, Lightbulb, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, CircleDashed, ExternalLink, Layers, Lightbulb, Target } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -70,6 +70,12 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
                   <span className="text-fg-subtle">0{index + 1} · </span>
                   {project.category}
                 </p>
+                {project.status && (
+                  <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1 text-xs font-medium text-amber-200">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-300" aria-hidden />
+                    {project.status}
+                  </p>
+                )}
               </Reveal>
               <Reveal delay={0.1}>
                 <h1 className="mt-4 text-4xl font-semibold leading-[1.05] text-fg sm:text-5xl">{project.title}</h1>
@@ -139,7 +145,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
             <Reveal className="h-full">
               <section aria-labelledby="features-title" className="glass hairline-top h-full rounded-3xl p-6 sm:p-8">
                 <h2 id="features-title" className="text-xl font-semibold text-fg">
-                  Funcionalidades
+                  {project.roadmap?.length ? "Funcionalidades implementadas" : "Funcionalidades"}
                 </h2>
                 <ul className="mt-6 space-y-3.5">
                   {project.features.map((f) => (
@@ -166,6 +172,29 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
               </section>
             </Reveal>
           </div>
+
+          {/* Próximas etapas (planificado, no implementado) */}
+          {project.roadmap && project.roadmap.length > 0 && (
+            <Reveal className="mt-5">
+              <section
+                aria-labelledby="roadmap-title"
+                className="rounded-3xl border border-dashed border-line-strong p-6 sm:p-8"
+              >
+                <h2 id="roadmap-title" className="flex items-center gap-2 text-xl font-semibold text-fg">
+                  <CircleDashed size={18} className="text-amber-300" aria-hidden /> Próximas etapas
+                </h2>
+                <p className="mt-2 text-sm text-fg-subtle">Planificadas, todavía no implementadas.</p>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {project.roadmap.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-fg-muted">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fg-subtle" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </Reveal>
+          )}
 
           {/* Capturas (solo si hay imágenes reales cargadas) */}
           {project.images.length > 0 && (
