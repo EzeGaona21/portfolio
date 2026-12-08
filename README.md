@@ -49,7 +49,7 @@ Todo el contenido vive en `data/`. **Los campos vacíos se ocultan automáticame
 | --- | --- |
 | `data/site.ts` | Nombre, rol, ubicación, **indicador de disponibilidad**, enlaces (email, LinkedIn, GitHub), SEO, texto "Sobre mí" |
 | `data/projects.ts` | Proyectos: descripción, problema, objetivo, funcionalidades, tecnologías, enlaces y capturas |
-| `data/skills.ts` | Tecnologías por categoría. `level` es opcional y solo se muestra si lo definís |
+| `data/skills.ts` | Tecnologías de la línea 3D: categoría, ícono oficial (Simple Icons), descripción, uso y proyectos. `level` es opcional |
 | `data/education.ts` | Formación y cursos. `institution`, `period` y `credentialUrl` son opcionales |
 
 ### Pendiente de completar

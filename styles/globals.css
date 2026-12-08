@@ -28,6 +28,12 @@
   --animate-pulse-ring: pulse-ring 2.2s var(--ease-out-expo) infinite;
   --animate-float-slow: float-slow 9s ease-in-out infinite;
   --animate-shimmer: shimmer 6s linear infinite;
+  --animate-tech-float: tech-float 5s ease-in-out infinite;
+
+  @keyframes tech-float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -7px, 0); }
+  }
 
   @keyframes pulse-ring {
     0% { transform: scale(1); opacity: 0.7; }

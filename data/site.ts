@@ -47,8 +47,8 @@ export const site = {
   /** Currículum descargable (archivo en /public/cv). Dejar href en "" para ocultarlo. */
   cv: {
     href: "/cv/CV-Ezequiel-Gaona.pdf" as string,
-    fileName: "CV-Ezequiel-Gaona.pdf",
-    updated: "Noviembre 2026",
+    fileName: "CV-Ezequiel-Gaona-Desarrollador-Junior.pdf",
+    updated: "Diciembre 2026",
   },
 
   /** Foto de perfil (archivo en /public/profile). */

@@ -37,7 +37,7 @@ export const education: EducationItem[] = [
     kind: "work",
     title: "Vendedor / Atención al cliente",
     institution: "Farmacia Mercantil · Posadas, Misiones",
-    period: "2023 — 2025",
+    period: "Nov 2023 — Abr 2024 · Jul — Ago 2025",
     highlights: [
       "Atención y asesoramiento personalizado a clientes.",
       "Gestión de caja diaria: cobros, registro de ventas y medios de pago.",
@@ -47,8 +47,8 @@ export const education: EducationItem[] = [
   {
     id: "python-data",
     kind: "course",
-    title: "Python para Ciencia de Datos & Data Analytics",
-    institution: "Silicón Misiones",
+    title: "Python para Ciencia de Datos y Data Analytics",
+    institution: "Silicon Misiones",
     period: "2024",
     description: "Python aplicado al análisis y la ciencia de datos.",
   },

@@ -131,11 +131,11 @@ export function AnalyticsMockup() {
 
       <rect x="14" y="462" width="192" height="168" rx="14" fill="#141933" stroke="rgb(139 92 246 / 0.35)" />
       <Icon as={Sparkles} x={30} y={480} size={22} color="#c4b5fd" />
-      <T x={30} y={526} size={15} weight={600} fill={C.fg}>Asistente IA</T>
-      <T x={30} y={548} size={12} fill={C.muted}>Preguntá sobre tus</T>
-      <T x={30} y={564} size={12} fill={C.muted}>ventas y tendencias</T>
+      <T x={30} y={526} size={15} weight={600} fill={C.fg}>Predicción de demanda</T>
+      <T x={30} y={548} size={12} fill={C.muted}>Alertas antes de que</T>
+      <T x={30} y={564} size={12} fill={C.muted}>falte stock</T>
       <rect x="30" y="582" width="160" height="34" rx="17" fill="url(#an-active)" />
-      <T x={110} y={604} size={13} weight={600} fill="#fff" textAnchor="middle">Analizar datos</T>
+      <T x={110} y={604} size={13} weight={600} fill="#fff" textAnchor="middle">Ver predicción</T>
 
       {/* Topbar */}
       <rect x="244" y="22" width="380" height="40" rx="20" fill={C.card} stroke={C.line} />
@@ -218,16 +218,16 @@ export function AnalyticsMockup() {
       {/* Insight IA */}
       <rect x="244" y="536" width="600" height="96" rx="14" fill="url(#an-ai)" stroke="rgb(139 92 246 / 0.4)" />
       <Icon as={Sparkles} x={264} y={554} size={18} color="#c4b5fd" />
-      <T x={292} y={568} size={13} weight={600} fill="#c4b5fd">Insight generado con IA</T>
-      <T x={264} y={596} size={13} fill={C.fg}>Las ventas de Bebidas crecieron 18% los viernes. Sugerencia: reforzar</T>
-      <T x={264} y={616} size={13} fill={C.fg}>el stock antes del fin de semana y revisar precios de Almacén.</T>
+      <T x={292} y={568} size={13} weight={600} fill="#c4b5fd">Predicción · scikit-learn</T>
+      <T x={264} y={596} size={13} fill={C.fg}>Demanda estimada de Bebidas: +18% el fin de semana. Stock actual</T>
+      <T x={264} y={616} size={13} fill={C.fg}>cubre 3 días: conviene reponer antes del viernes.</T>
 
       {/* Importación */}
       <rect x="860" y="536" width="320" height="96" rx="14" fill={C.card} stroke={C.line} />
       <Icon as={Upload} x={880} y={554} size={18} color={C.cyan} />
       <T x={906} y={568} size={13} weight={600} fill={C.fg}>Última importación</T>
       <T x={1160} y={568} size={12} weight={600} fill={C.cyan} textAnchor="end">100%</T>
-      <T x={880} y={594} size={12} fill={C.muted}>ventas_noviembre.xlsx · 1.248 filas</T>
+      <T x={880} y={594} size={12} fill={C.muted}>ventas_noviembre.csv · 1.248 filas · 0 errores</T>
       <rect x="880" y="608" width="280" height="6" rx="3" fill="rgb(148 163 214 / 0.12)" />
       <rect x="880" y="608" width="280" height="6" rx="3" fill={C.cyan} />
     </MockupSvg>

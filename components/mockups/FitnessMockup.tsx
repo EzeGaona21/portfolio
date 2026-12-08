@@ -1,18 +1,6 @@
-import {
-  BarChart3,
-  Check,
-  ChevronLeft,
-  Cloud,
-  Database,
-  Dumbbell,
-  House,
-  ListChecks,
-  Timer,
-  TrendingUp,
-  User,
-} from "lucide-react";
+import { Check, ChevronLeft, Database, Dumbbell, House, ListChecks, Timer, User } from "lucide-react";
 import type { ReactNode } from "react";
-import { arcPath, Icon, MockupSvg, T } from "@/components/mockups/MockupPrimitives";
+import { Icon, MockupSvg, T } from "@/components/mockups/MockupPrimitives";
 
 /**
  * Mockup conceptual — GymPro (app Android: Kotlin + Firebase + SQLite).
@@ -69,11 +57,9 @@ function Phone({
   );
 }
 
-const weekBars = [20, 34, 26, 44, 30, 50, 14];
-const history = [
-  { name: "Piernas", day: "Lun", time: "50 min" },
-  { name: "Pecho + Tríceps", day: "Mié", time: "45 min" },
-  { name: "Hombros", day: "Jue", time: "40 min" },
+const routines = [
+  { name: "Piernas", detail: "6 ejercicios" },
+  { name: "Pecho + Tríceps", detail: "5 ejercicios" },
 ];
 const exercises = [
   { name: "Dominadas", detail: "4 × 8 · peso corporal", state: "done" },
@@ -84,10 +70,17 @@ const exercises = [
 ] as const;
 
 const features = [
-  { icon: ListChecks, text: "Rutinas y ejercicios personalizados" },
-  { icon: TrendingUp, text: "Seguimiento de progreso e historial" },
-  { icon: Database, text: "Guardado local con SQLite" },
-  { icon: Cloud, text: "Sincronización con Firebase" },
+  { icon: ListChecks, text: "Rutinas por grupo muscular" },
+  { icon: Timer, text: "Series, repeticiones y descanso" },
+  { icon: User, text: "Registro de usuarios" },
+  { icon: Database, text: "Datos locales con SQLite" },
+];
+
+const muscleGroups = [
+  { name: "Espalda", count: 6, color: "#22d3ee" },
+  { name: "Pecho", count: 5, color: "#8b5cf6" },
+  { name: "Piernas", count: 6, color: "#4f7cff" },
+  { name: "Hombros", count: 4, color: "#a78bfa" },
 ];
 
 export function FitnessMockup() {
@@ -142,7 +135,7 @@ export function FitnessMockup() {
           </g>
         );
       })}
-      <T x={70} y={622} size={12} mono fill={C.subtle} letterSpacing={1}>KOTLIN · FIREBASE · SQLITE</T>
+      <T x={70} y={622} size={12} mono fill={C.subtle} letterSpacing={1}>KOTLIN · ANDROID STUDIO · SQLITE</T>
 
       {/* Teléfono trasero: detalle de rutina */}
       <Phone id="fit-clip-b" x={870} y={78} w={230} h={560} rotate={7}>
@@ -189,10 +182,7 @@ export function FitnessMockup() {
         <rect x="180" y="24" width="18" height="6" rx="1.5" fill={C.muted} />
 
         <T x={18} y={72} size={19} weight={700} fill={C.fg}>Hola, Ezequiel</T>
-        <T x={18} y={90} size={11} fill={C.muted}>Tu progreso, tu meta.</T>
-        <rect x="138" y="79" width="76" height="18" rx="9" fill="rgb(52 211 153 / 0.14)" />
-        <Icon as={Cloud} x={145} y={82} size={12} color={C.green} />
-        <T x={161} y={92} size={9} weight={600} fill={C.green}>Sincronizado</T>
+        <T x={18} y={90} size={11} fill={C.muted}>Tus rutinas, organizadas.</T>
 
         <rect x="14" y="106" width="196" height="120" rx="18" fill="url(#fit-today)" />
         <T x={28} y={132} size={11} fill="rgb(255 255 255 / 0.8)">Entrenamiento de hoy</T>
@@ -202,30 +192,28 @@ export function FitnessMockup() {
         <T x={74} y={205} size={12} weight={700} fill="#5b3fd8" textAnchor="middle">Empezar</T>
         <Icon as={Dumbbell} x={150} y={150} size={44} color="rgb(255 255 255 / 0.9)" strokeWidth={1.8} />
 
-        <T x={18} y={256} size={13} weight={600} fill={C.fg}>Progreso semanal</T>
-        <T x={206} y={256} size={11} weight={600} fill={C.green} textAnchor="end">▲ 5%</T>
-        <circle cx="62" cy="314" r="36" fill="none" stroke="rgb(148 163 214 / 0.12)" strokeWidth="8" />
-        <path d={arcPath(62, 314, 36, 0, 0.78 * 360)} fill="none" stroke={C.cyan} strokeWidth="8" strokeLinecap="round" />
-        <T x={62} y={317} size={15} weight={700} fill={C.fg} textAnchor="middle">78%</T>
-        <T x={62} y={331} size={8} fill={C.muted} textAnchor="middle">del objetivo</T>
-        {weekBars.map((h, i) => {
-          const bx = 118 + i * 13;
+        <T x={18} y={256} size={13} weight={600} fill={C.fg}>Grupos musculares</T>
+        {muscleGroups.map((g, i) => {
+          const x = 14 + (i % 2) * 101;
+          const y = 268 + Math.floor(i / 2) * 58;
           return (
-            <g key={i}>
-              <rect x={bx} y={344 - h} width="8" height={h} rx="3" fill={i === 5 ? C.cyan : C.violet} fillOpacity={i === 5 ? 1 : 0.7} />
-              <T x={bx + 4} y={358} size={8} fill={C.subtle} textAnchor="middle">{"LMMJVSD"[i]}</T>
+            <g key={g.name}>
+              <rect x={x} y={y} width="95" height="50" rx="12" fill={C.card} />
+              <rect x={x + 10} y={y + 12} width="4" height="26" rx="2" fill={g.color} />
+              <T x={x + 22} y={y + 23} size={11} weight={600} fill={C.fg}>{g.name}</T>
+              <T x={x + 22} y={y + 39} size={9} fill={C.muted}>{g.count} ejercicios</T>
             </g>
           );
         })}
 
-        <T x={18} y={392} size={13} weight={600} fill={C.fg}>Últimos entrenamientos</T>
-        {history.map((s, i) => {
-          const y = 404 + i * 40;
+        <T x={18} y={410} size={13} weight={600} fill={C.fg}>Tus rutinas</T>
+        {routines.map((s, i) => {
+          const y = 422 + i * 42;
           return (
             <g key={s.name}>
-              <rect x="14" y={y} width="196" height="32" rx="10" fill={C.card} />
-              <T x={26} y={y + 20} size={11} fill={C.fg}>{s.name}</T>
-              <T x={198} y={y + 20} size={10} fill={C.muted} textAnchor="end">{s.day} · {s.time}</T>
+              <rect x="14" y={y} width="196" height="34" rx="10" fill={C.card} />
+              <T x={26} y={y + 21} size={11} fill={C.fg}>{s.name}</T>
+              <T x={198} y={y + 21} size={10} fill={C.muted} textAnchor="end">{s.detail}</T>
             </g>
           );
         })}
@@ -235,7 +223,7 @@ export function FitnessMockup() {
         {[
           { icon: House, label: "Inicio" },
           { icon: Dumbbell, label: "Rutinas" },
-          { icon: BarChart3, label: "Progreso" },
+          { icon: ListChecks, label: "Ejercicios" },
           { icon: User, label: "Perfil" },
         ].map((n, i) => {
           const cx = 28 + i * 56;
