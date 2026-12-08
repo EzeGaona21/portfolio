@@ -4,13 +4,17 @@
  * ─────────────────────────────────────────────────────────────
  *  - links.github / links.demo: dejalos en "" si no existen.
  *    La UI oculta automáticamente los botones vacíos.
- *  - images: rutas dentro de /public (ej. "/projects/nexora-1.webp").
- *    Si el array está vacío no se muestra la galería y se usa
- *    la ilustración generativa del proyecto como portada.
+ *  - images: SOLO capturas reales de la aplicación, dentro de /public
+ *    (ej. "/projects/nexora-1.webp"). Se muestran como "Capturas reales".
+ *  - mockup: mockup CONCEPTUAL (diseño ilustrativo con datos de ejemplo).
+ *    Siempre se rotula como "Concepto visual" y lleva marca de agua;
+ *    nunca se presenta como captura.
+ *  - Portada: captura real > mockup conceptual > ilustración generativa.
  *  - El orden del array define el orden en la página.
  */
 
 export type ProjectVisual = "analytics" | "neural" | "fitness" | "pharma";
+export type ProjectMockupKind = "analytics" | "fitness" | "pharma";
 
 export type ProjectImage = {
   src: string;
@@ -34,8 +38,11 @@ export type Project = {
     github: string;
     demo: string;
   };
+  /** Capturas auténticas de la aplicación (nunca mockups). */
   images: ProjectImage[];
-  /** Ilustración generativa usada como portada. */
+  /** Mockup conceptual opcional (se rotula como concepto, no como captura). */
+  mockup?: ProjectMockupKind;
+  /** Ilustración generativa usada como portada si no hay captura ni mockup. */
   visual: ProjectVisual;
   /** Color de acento (hex) para la portada y detalles. */
   accent: string;
@@ -64,6 +71,7 @@ export const projects: Project[] = [
     tech: ["Python", "Next.js", "FastAPI", "Supabase", "Docker", "n8n"],
     links: { github: "", demo: "" },
     images: [],
+    mockup: "analytics",
     visual: "analytics",
     accent: "#4f7cff",
     featured: true,
@@ -112,6 +120,7 @@ export const projects: Project[] = [
     tech: ["Kotlin", "Firebase", "SQLite"],
     links: { github: "", demo: "" },
     images: [],
+    mockup: "fitness",
     visual: "fitness",
     accent: "#22d3ee",
   },
@@ -135,6 +144,7 @@ export const projects: Project[] = [
     tech: ["Node.js", "Express", "SQLite"],
     links: { github: "", demo: "" },
     images: [],
+    mockup: "pharma",
     visual: "pharma",
     accent: "#34d399",
   },

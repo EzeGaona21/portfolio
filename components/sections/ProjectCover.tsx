@@ -1,32 +1,71 @@
+import { Camera, Sparkles } from "lucide-react";
 import Image from "next/image";
+import { ProjectMockup } from "@/components/mockups/ProjectMockup";
 import type { Project } from "@/data/projects";
 import { cn, hexToRgbChannels, seededRandom } from "@/lib/utils";
 
+export type CoverKind = "screenshot" | "concept" | "illustration";
+
+export function getCoverKind(project: Project): CoverKind {
+  if (project.images.length > 0) return "screenshot";
+  if (project.mockup) return "concept";
+  return "illustration";
+}
+
+/** Etiqueta que distingue capturas reales de imágenes conceptuales. */
+export function CoverBadge({ kind, className }: { kind: CoverKind; className?: string }) {
+  if (kind === "illustration") return null;
+  const concept = kind === "concept";
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-[0.12em] backdrop-blur-md",
+        concept
+          ? "border-violet/40 bg-ink/75 text-[#c4b5fd]"
+          : "border-success/40 bg-ink/75 text-success",
+        className,
+      )}
+    >
+      {concept ? <Sparkles size={12} aria-hidden /> : <Camera size={12} aria-hidden />}
+      {concept ? "Concepto visual" : "Captura real"}
+    </span>
+  );
+}
+
 /**
- * Portada del proyecto. Si hay capturas reales en `project.images` usa la primera;
- * si no, dibuja una ilustración generativa (SVG) según `project.visual`.
- * Es una ilustración decorativa, no una captura de la aplicación.
+ * Portada del proyecto, por prioridad:
+ * 1. Captura real (`project.images[0]`).
+ * 2. Mockup conceptual (`project.mockup`), rotulado como concepto y con marca de agua.
+ * 3. Ilustración generativa abstracta (`project.visual`).
  */
 export function ProjectCover({
   project,
   className,
   priority = false,
+  showBadge = true,
   sizes = "(min-width: 1024px) 560px, 100vw",
 }: {
   project: Project;
   className?: string;
   priority?: boolean;
+  showBadge?: boolean;
   sizes?: string;
 }) {
   const rgb = hexToRgbChannels(project.accent);
   const image = project.images[0];
+  const kind = getCoverKind(project);
 
   return (
     <div
       className={cn("relative isolate overflow-hidden bg-ink-2", className)}
       style={{ ["--accent" as string]: rgb }}
     >
-      {image ? (
+      {showBadge && <CoverBadge kind={kind} className="absolute left-3 top-3 z-20" />}
+      {kind === "concept" && project.mockup ? (
+        <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+          <ProjectMockup kind={project.mockup} />
+        </div>
+      ) : image ? (
         <Image
           src={image.src}
           alt={image.alt}
@@ -49,7 +88,9 @@ export function ProjectCover({
           </svg>
         </>
       )}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-2/80 to-transparent" />
+      {kind === "illustration" && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-2/80 to-transparent" />
+      )}
     </div>
   );
 }

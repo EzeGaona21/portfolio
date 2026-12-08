@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { ProjectCover } from "@/components/sections/ProjectCover";
+import { CoverBadge, getCoverKind, ProjectCover } from "@/components/sections/ProjectCover";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
@@ -45,6 +45,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
   const next = projects[(index + 1) % projects.length];
   const hasDemo = hasValue(project.links.demo);
   const hasGithub = hasValue(project.links.github);
+  const coverKind = getCoverKind(project);
 
   return (
     <>
@@ -93,9 +94,29 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
             </div>
 
             <Reveal delay={0.15} y={30}>
-              <div className="glass overflow-hidden rounded-3xl p-1.5">
-                <ProjectCover project={project} priority className="aspect-[16/10] w-full rounded-[1.25rem]" />
-              </div>
+              <figure className="glass overflow-hidden rounded-3xl p-1.5">
+                <ProjectCover
+                  project={project}
+                  priority
+                  showBadge={false}
+                  className="aspect-video w-full rounded-[1.25rem]"
+                />
+                {coverKind === "concept" && (
+                  <figcaption className="flex flex-col gap-2 px-3 pb-2 pt-3 text-xs leading-relaxed text-fg-muted sm:flex-row sm:items-start sm:gap-3">
+                    <CoverBadge kind="concept" className="shrink-0 self-start" />
+                    <span>
+                      Diseño ilustrativo creado para presentar el proyecto, con datos de ejemplo.{" "}
+                      <strong className="font-medium text-fg">No es una captura de la aplicación.</strong>
+                    </span>
+                  </figcaption>
+                )}
+                {coverKind === "screenshot" && (
+                  <figcaption className="flex items-center gap-3 px-3 pb-2 pt-3 text-xs text-fg-muted">
+                    <CoverBadge kind="screenshot" />
+                    {project.images[0]?.alt}
+                  </figcaption>
+                )}
+              </figure>
             </Reveal>
           </header>
 
@@ -150,8 +171,9 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
           {project.images.length > 0 && (
             <section aria-labelledby="gallery-title" className="mt-16">
               <Reveal>
-                <h2 id="gallery-title" className="text-2xl font-semibold text-fg">
-                  Capturas
+                <h2 id="gallery-title" className="flex flex-wrap items-center gap-3 text-2xl font-semibold text-fg">
+                  Capturas reales
+                  <CoverBadge kind="screenshot" />
                 </h2>
               </Reveal>
               <ul className="mt-6 grid gap-5 md:grid-cols-2">

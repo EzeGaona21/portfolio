@@ -73,7 +73,17 @@ images: [
 ],
 ```
 
-La primera imagen pasa a ser la portada de la tarjeta y todas aparecen en la galería del detalle.
+La primera imagen pasa a ser la portada de la tarjeta y todas aparecen en la galería **"Capturas reales"** del detalle.
+
+### Mockups conceptuales vs. capturas reales
+
+Análisis PyMEs, GymPro y Vida+ tienen **mockups conceptuales** (`mockup` en `data/projects.ts`, componentes en `components/mockups/`), dibujados en SVG con datos de ejemplo. Para que nunca se confundan con capturas:
+
+- Cada mockup lleva incrustada la marca **"MOCKUP CONCEPTUAL · DATOS DE EJEMPLO"**.
+- Las tarjetas y la página de detalle muestran el badge **"Concepto visual"** y la leyenda *"No es una captura de la aplicación"*.
+- Las capturas auténticas van solo en `images` y se rotulan **"Captura real"**.
+
+Prioridad de portada: captura real → mockup conceptual → ilustración abstracta. Al cargar capturas reales, la portada cambia sola; el mockup se puede quitar borrando el campo `mockup`.
 
 ## 📬 Formulario de contacto (Resend)
 

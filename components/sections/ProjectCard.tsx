@@ -1,6 +1,6 @@
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { ProjectCover } from "@/components/sections/ProjectCover";
+import { CoverBadge, getCoverKind, ProjectCover } from "@/components/sections/ProjectCover";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { Tag } from "@/components/ui/Tag";
 import { TiltCard } from "@/components/ui/TiltCard";
@@ -10,17 +10,19 @@ import { hasValue, hexToRgbChannels } from "@/lib/utils";
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const href = `/proyectos/${project.slug}`;
   const glow = `rgb(${hexToRgbChannels(project.accent)} / 0.16)`;
+  const coverKind = getCoverKind(project);
 
   return (
     <TiltCard className="h-full rounded-3xl" glow={glow} max={5}>
       <article className="glass relative flex h-full flex-col overflow-hidden rounded-3xl transition-[border-color,box-shadow] duration-500 group-hover:border-line-strong group-hover:shadow-[0_30px_80px_-30px_rgb(0_0_0/0.9)]">
-        <ProjectCover project={project} className="aspect-[16/9] w-full" />
+        <ProjectCover project={project} showBadge={false} className="aspect-[16/9] w-full" />
 
         <div className="flex flex-1 flex-col p-6 [transform:translateZ(30px)]">
           <div className="flex items-center justify-between gap-3">
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-cyan/80">{project.category}</p>
             <span className="font-mono text-xs text-fg-subtle">0{index + 1}</span>
           </div>
+          {coverKind !== "illustration" && <CoverBadge kind={coverKind} className="mt-3 self-start" />}
 
           <h3 className="mt-3 text-xl font-semibold leading-snug text-fg">
             {/* Enlace extendido: toda la tarjeta es clickeable */}
