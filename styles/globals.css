@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-ink: #080a12;
+  --color-ink-2: #0c0f1a;
+  --color-surface: #111524;
+  --color-surface-2: #161b2e;
+  --color-line: rgb(148 163 214 / 0.12);
+  --color-line-strong: rgb(148 163 214 / 0.22);
+
+  --color-fg: #e8ebf4;
+  --color-fg-muted: #9aa3ba;
+  --color-fg-subtle: #6b7490;
+
+  --color-electric: #4f7cff;
+  --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee;
+  --color-success: #34d399;
+  --color-danger: #f87171;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-pulse-ring: pulse-ring 2.2s var(--ease-out-expo) infinite;
+  --animate-float-slow: float-slow 9s ease-in-out infinite;
+  --animate-shimmer: shimmer 6s linear infinite;
+
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.7; }
+    80%, 100% { transform: scale(2.4); opacity: 0; }
+  }
+  @keyframes float-slow {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -14px, 0); }
+  }
+  @keyframes shimmer {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+  }
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgb(79 124 255 / 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    #ffffff 0%,
+    #b9c8ff 30%,
+    var(--color-electric) 55%,
+    var(--color-violet) 80%,
+    var(--color-cyan) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Degradado cíclico (inicio = fin) para animar sin cortes. */
+@utility text-gradient-loop {
+  background-image: linear-gradient(
+    100deg,
+    #c7d2fe 0%,
+    var(--color-electric) 20%,
+    var(--color-violet) 40%,
+    var(--color-cyan) 60%,
+    var(--color-electric) 80%,
+    #c7d2fe 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glass {
+  background: linear-gradient(
+    180deg,
+    rgb(22 27 46 / 0.62) 0%,
+    rgb(14 18 32 / 0.5) 100%
+  );
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+@utility hairline-top {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(148 163 214 / 0.35),
+      transparent
+    );
+    pointer-events: none;
+  }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(rgb(148 163 214 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 214 / 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility mask-fade-y {
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 72%);
+}
+
+@utility noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
