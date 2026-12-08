@@ -14,10 +14,10 @@ export function Education() {
             eyebrow="Formación"
             title={
               <>
-                Formación y <span className="text-gradient">aprendizaje continuo</span>.
+                Formación y <span className="text-gradient">experiencia</span>.
               </>
             }
-            description="Mi base académica en programación, complementada con cursos de datos y formación en el ámbito farmacéutico."
+            description="Técnico en Programación, con cursos de datos y experiencia en atención al cliente, caja y control de stock: conocimiento del día a día de un comercio que aplico en mis proyectos."
           />
         </div>
         <EducationTimeline items={education} />

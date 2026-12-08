@@ -1,65 +1,25 @@
 import type { ComponentType, ReactNode, SVGProps } from "react";
 
 /**
- * Primitivas para los mockups conceptuales (SVG 1200×675, 16:9).
- * Todo mockup incluye la marca de agua "MOCKUP CONCEPTUAL · DATOS DE EJEMPLO",
- * para que nunca se confunda con una captura real aunque se comparta recortado.
+ * Primitivas para las ilustraciones de presentación de los proyectos (SVG 1200×675, 16:9).
+ * Son diseños de presentación: se usan como portada, nunca dentro de la galería de capturas.
  */
 export const MOCKUP_W = 1200;
 export const MOCKUP_H = 675;
 
-export function MockupSvg({
-  label,
-  children,
-  watermarkTone = "dark",
-}: {
-  label: string;
-  children: ReactNode;
-  watermarkTone?: "dark" | "light";
-}) {
+export function MockupSvg({ label, children }: { label: string; children: ReactNode }) {
   return (
     <svg
       viewBox={`0 0 ${MOCKUP_W} ${MOCKUP_H}`}
       role="img"
-      aria-label={`${label}. Mockup conceptual con datos de ejemplo, no es una captura real.`}
+      aria-label={`Ilustración de presentación — ${label}`}
       className="h-full w-full"
       style={{ fontFamily: "var(--font-geist-sans), system-ui, sans-serif" }}
       preserveAspectRatio="xMidYMid slice"
     >
-      <title>{`${label} — mockup conceptual`}</title>
+      <title>{label}</title>
       {children}
-      <Watermark tone={watermarkTone} />
     </svg>
-  );
-}
-
-function Watermark({ tone }: { tone: "dark" | "light" }) {
-  const w = 348;
-  const x = MOCKUP_W - w - 14;
-  const y = MOCKUP_H - 34;
-  return (
-    <g aria-hidden>
-      <rect
-        x={x}
-        y={y}
-        width={w}
-        height={22}
-        rx={11}
-        fill={tone === "dark" ? "rgb(8 10 18 / 0.82)" : "rgb(255 255 255 / 0.9)"}
-        stroke={tone === "dark" ? "rgb(148 163 214 / 0.35)" : "rgb(15 23 42 / 0.2)"}
-      />
-      <text
-        x={x + w / 2}
-        y={y + 15}
-        textAnchor="middle"
-        fontSize={11}
-        letterSpacing={1.6}
-        fontFamily="var(--font-geist-mono), ui-monospace, monospace"
-        fill={tone === "dark" ? "#c7d2fe" : "#334155"}
-      >
-        MOCKUP CONCEPTUAL · DATOS DE EJEMPLO
-      </text>
-    </g>
   );
 }
 

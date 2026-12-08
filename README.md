@@ -54,13 +54,15 @@ Todo el contenido vive en `data/`. **Los campos vacíos se ocultan automáticame
 
 ### Pendiente de completar
 
-- [ ] `data/site.ts` → `links.email`: email público de contacto.
-- [ ] `data/site.ts` → `links.github`: URL de tu perfil de GitHub.
-- [ ] `data/projects.ts` → `links.github` de cada proyecto (si el repo es público).
-- [ ] `data/projects.ts` → `links.demo` de los proyectos que tengan demo (hoy solo Nexora).
-- [ ] `data/projects.ts` → `images`: capturas reales (ver abajo). Mientras tanto se usa una ilustración generativa.
-- [ ] Revisar los textos de *problema*, *objetivo* y *funcionalidades* de cada proyecto (están redactados a partir de las descripciones; ajustalos a la realidad de cada uno).
-- [ ] `data/education.ts` → instituciones, períodos y credenciales de los cursos, si querés mostrarlos.
+- [ ] `data/projects.ts` → `links.github` de cada proyecto cuyo repositorio sea público.
+- [ ] `data/projects.ts` → `links.demo` de los proyectos publicados (hoy solo Nexora).
+- [ ] Capturas reales de Análisis PyMEs, GymPro y Vida+ (ver abajo).
+- [ ] Al actualizar el CV, reemplazá `public/cv/CV-Ezequiel-Gaona.pdf` y la fecha en `site.cv.updated`.
+
+### Foto y CV
+
+- Foto: `public/profile/ezequiel-gaona.webp` (y `ezequiel-gaona-og.jpg` para la vista previa al compartir). Se configura en `site.photo`.
+- CV: `public/cv/CV-Ezequiel-Gaona.pdf`. Se configura en `site.cv`; con `href: ""` se ocultan todos los botones de descarga.
 
 ### Agregar capturas de un proyecto
 
@@ -73,17 +75,11 @@ images: [
 ],
 ```
 
-La primera imagen pasa a ser la portada de la tarjeta y todas aparecen en la galería **"Capturas reales"** del detalle.
+La primera imagen pasa a ser la portada de la tarjeta (salvo `cover: "concept"`) y todas aparecen en la galería **"Capturas"** del detalle.
 
-### Mockups conceptuales vs. capturas reales
+### Ilustraciones de presentación
 
-Análisis PyMEs, GymPro y Vida+ tienen **mockups conceptuales** (`mockup` en `data/projects.ts`, componentes en `components/mockups/`), dibujados en SVG con datos de ejemplo. Para que nunca se confundan con capturas:
-
-- Cada mockup lleva incrustada la marca **"MOCKUP CONCEPTUAL · DATOS DE EJEMPLO"**.
-- Las tarjetas y la página de detalle muestran el badge **"Concepto visual"** y la leyenda *"No es una captura de la aplicación"*.
-- Las capturas auténticas van solo en `images` y se rotulan **"Captura real"**.
-
-Prioridad de portada: captura real → mockup conceptual → ilustración abstracta. Al cargar capturas reales, la portada cambia sola; el mockup se puede quitar borrando el campo `mockup`.
+Análisis PyMEs, GymPro, Vida+ y CanchaHub tienen ilustraciones de presentación dibujadas en SVG (`mockup` en `data/projects.ts`, componentes en `components/mockups/`). Se usan solo como portada; la galería "Capturas" muestra únicamente imágenes reales de `images`.
 
 ## 📬 Formulario de contacto (Resend)
 

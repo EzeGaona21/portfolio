@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, FileDown, Mail, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/data/site";
 import { hasValue } from "@/lib/utils";
 
-type ContactItem = { label: string; value: string; href?: string; icon: ReactNode };
+type ContactItem = { label: string; value: string; href?: string; download?: string; icon: ReactNode };
 
 export function Contact() {
   const items: ContactItem[] = [];
@@ -26,6 +26,14 @@ export function Contact() {
       value: site.links.github.replace(/^https?:\/\/(www\.)?/, ""),
       href: site.links.github,
       icon: <GithubIcon size={18} />,
+    });
+  if (hasValue(site.cv.href))
+    items.push({
+      label: "Currículum",
+      value: "Descargar CV (PDF)",
+      href: site.cv.href,
+      download: site.cv.fileName,
+      icon: <FileDown size={18} />,
     });
   items.push({ label: "Ubicación", value: site.location.full, icon: <MapPin size={18} /> });
 
@@ -87,6 +95,7 @@ export function Contact() {
                       <a
                         href={item.href}
                         className={`${cls} hover:-translate-y-0.5 hover:border-line-strong`}
+                        download={item.download}
                         {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       >
                         {content}

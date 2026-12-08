@@ -43,6 +43,21 @@ export function About() {
               ))}
             </ul>
           </Reveal>
+
+          <Reveal delay={0.25}>
+            <h3 className="mb-4 mt-8 font-mono text-xs uppercase tracking-[0.22em] text-fg-subtle">Idiomas</h3>
+            <ul className="flex flex-wrap gap-2">
+              {about.languages.map((lang) => (
+                <li
+                  key={lang.name}
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] px-3.5 py-1.5 text-sm text-fg"
+                >
+                  {lang.name}
+                  <span className="font-mono text-xs text-fg-subtle">{lang.level}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
 
         <Reveal delay={0.1} y={40}>

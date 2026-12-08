@@ -91,8 +91,8 @@ export function Skills() {
               <div className="flex h-full flex-col justify-center rounded-2xl border border-dashed border-line-strong p-6 text-sm leading-relaxed text-fg-muted">
                 <p className="font-display text-base font-medium text-fg">Siempre aprendiendo</p>
                 <p className="mt-2">
-                  Estoy en la etapa final de la Tecnicatura en Programación e Innovación Tecnológica, ampliando
-                  conocimientos en desarrollo, datos e inteligencia artificial.
+                  Técnico en Programación e Innovación Tecnológica, sigo ampliando conocimientos en desarrollo,
+                  datos e inteligencia artificial con cada proyecto.
                 </p>
               </div>
             </Reveal>

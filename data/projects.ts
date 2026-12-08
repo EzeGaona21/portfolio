@@ -5,12 +5,11 @@
  *  - links.github / links.demo: dejalos en "" si no existen.
  *    La UI oculta automáticamente los botones vacíos.
  *  - images: SOLO capturas reales de la aplicación, dentro de /public
- *    (ej. "/projects/nexora-1.webp"). Se muestran como "Capturas reales".
- *  - mockup: mockup CONCEPTUAL (diseño ilustrativo con datos de ejemplo).
- *    Siempre se rotula como "Concepto visual" y lleva marca de agua;
- *    nunca se presenta como captura.
- *  - Portada: captura real > mockup conceptual > ilustración generativa.
- *    Con `cover: "concept"` se prioriza el mockup aunque haya capturas.
+ *    (ej. "/projects/nexora-1.webp"). Se muestran en la galería "Capturas".
+ *  - mockup: ilustración de presentación (components/mockups). Se usa solo
+ *    como portada, nunca dentro de la galería de capturas.
+ *  - Portada: captura > ilustración de presentación > ilustración abstracta.
+ *    Con `cover: "concept"` se prioriza la ilustración aunque haya capturas.
  *  - status / roadmap: estado del desarrollo y etapas planificadas
  *    (se muestran separadas de las funcionalidades implementadas).
  *  - El orden del array define el orden en la página.
@@ -74,6 +73,7 @@ export const projects: Project[] = [
       "Importación de información comercial.",
       "Procesamiento y análisis estadístico de los datos de ventas.",
       "Visualizaciones e indicadores de ventas.",
+      "Generación de reportes para la toma de decisiones comerciales.",
       "Herramientas de análisis asistidas por inteligencia artificial.",
       "Automatización de flujos con n8n.",
     ],
@@ -89,18 +89,21 @@ export const projects: Project[] = [
     slug: "nexora",
     title: "Nexora",
     shortTitle: "Nexora",
-    category: "Inteligencia artificial · Negocios",
+    category: "Gestión de ventas · IA · Proyecto personal",
     summary:
-      "Plataforma orientada a la inteligencia artificial y a la asistencia de negocios mediante herramientas digitales y análisis de información.",
+      "Sistema de gestión y predicción de ventas para comercios: registra ventas, controla stock y gastos, muestra cuánto se gana realmente y responde consultas mediante un asistente con inteligencia artificial.",
     problem:
-      "Los negocios necesitan aprovechar la información que generan, pero no siempre tienen acceso a herramientas de inteligencia artificial pensadas para su día a día.",
+      "Los pequeños comercios suelen no saber con claridad qué reponer, qué productos dejan ganancia ni cuánto pueden esperar vender, porque la información de ventas, stock y gastos está dispersa.",
     objective:
-      "Ofrecer una plataforma que acerque la inteligencia artificial a la gestión de negocios a través de herramientas digitales y análisis de información.",
+      "Reunir ventas, stock y gastos en un solo lugar y convertir esos datos en indicadores, alertas, predicciones y respuestas que ayuden al comerciante en el día a día.",
     features: [
-      "Asistencia de negocios basada en inteligencia artificial.",
-      "Herramientas digitales orientadas a la gestión.",
-      "Análisis de información.",
-      "Aplicación web desplegada y accesible online.",
+      "Registro de ventas con descuento automático de stock.",
+      "Control de stock, productos y gastos del comercio.",
+      "Dashboard con facturación, ventas del mes, ticket promedio, ganancia bruta y margen de rentabilidad.",
+      "Alertas cuando está por faltar mercadería.",
+      "Predicción de ventas de los próximos días con rango probable y precisión medida.",
+      "NEXORA AI: asistente que consulta ventas, stock y gastos antes de responder.",
+      "Proyecto desarrollado de principio a fin, desde la idea y el diseño hasta su publicación.",
     ],
     tech: ["Next.js", "Inteligencia artificial", "Tecnologías web"],
     links: { github: "", demo: "https://nexora-app-ai.vercel.app" },
@@ -113,7 +116,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/nexora-dashboard.png",
-        alt: "Dashboard con facturación, ventas, ticket promedio y margen (comercio de demostración)",
+        alt: "Dashboard con facturación, ventas, ticket promedio y margen",
         width: 1352,
         height: 641,
       },
@@ -191,7 +194,7 @@ export const projects: Project[] = [
       },
       {
         src: "/projects/canchahub-partidos.png",
-        alt: "Partidos disponibles con nivel, cupos y precio por jugador (datos de demostración)",
+        alt: "Partidos disponibles con nivel, cupos y precio por jugador",
         width: 1352,
         height: 641,
       },
@@ -215,6 +218,7 @@ export const projects: Project[] = [
     features: [
       "Gestión de entrenamientos.",
       "Seguimiento del progreso.",
+      "Registro de los usuarios del gimnasio.",
       "Almacenamiento de información con Firebase y SQLite.",
       "Funcionalidades orientadas al usuario.",
     ],

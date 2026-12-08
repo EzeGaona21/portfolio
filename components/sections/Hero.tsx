@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowRight, MapPin, Send } from "lucide-react";
+import { ArrowDown, ArrowRight, Download, MapPin, Send } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { HeroVisual } from "@/components/3d/HeroVisual";
@@ -132,6 +132,12 @@ export function Hero() {
               Contactarme
               <Send size={16} />
             </ButtonLink>
+            {site.cv.href && (
+              <ButtonLink href={site.cv.href} external download={site.cv.fileName} variant="ghost" className="sm:px-3">
+                <Download size={16} />
+                Descargar CV
+              </ButtonLink>
+            )}
           </FadeIn>
         </motion.div>
       </Container>

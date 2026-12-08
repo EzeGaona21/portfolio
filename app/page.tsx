@@ -2,6 +2,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
+import { CvSection } from "@/components/sections/CvSection";
 import { Education } from "@/components/sections/Education";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
@@ -19,6 +20,8 @@ function PersonJsonLd() {
     jobTitle: site.role,
     description: site.shortBio,
     url: site.url,
+    image: `${site.url}${site.photo.src}`,
+    ...(hasValue(site.links.email) ? { email: `mailto:${site.links.email}` } : {}),
     address: {
       "@type": "PostalAddress",
       addressLocality: site.location.city,
@@ -50,6 +53,7 @@ export default function HomePage() {
         <Skills />
         <Projects />
         <Education />
+        <CvSection />
         <Contact />
       </main>
       <Footer home />

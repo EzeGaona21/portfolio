@@ -76,7 +76,7 @@ const activity = [
 
 export function PharmaMockup() {
   return (
-    <MockupSvg label="Vida+: sistema de gestión farmacéutica, inventario de productos" watermarkTone="light">
+    <MockupSvg label="Vida+: sistema de gestión farmacéutica, inventario de productos">
       <defs>
         <linearGradient id="ph-brand" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#34d399" />

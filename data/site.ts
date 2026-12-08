@@ -37,16 +37,26 @@ export const site = {
     label: "Disponible para nuevas oportunidades",
   } satisfies Availability as Availability,
 
-  /**
-   * Enlaces de contacto.
-   * ⚠️ COMPLETAR: email y github están vacíos a propósito.
-   *    - email: tu dirección pública de contacto (ej. "nombre@dominio.com").
-   *    - github: URL completa de tu perfil (ej. "https://github.com/usuario").
-   */
+  /** Enlaces de contacto. Un campo vacío ("") oculta su botón. */
   links: {
-    email: "" as string,
+    email: "ezequielleonardogaona@gmail.com" as string,
     linkedin: "https://linkedin.com/in/ezequielgaona" as string,
-    github: "" as string,
+    github: "https://github.com/EzeGaona21" as string,
+  },
+
+  /** Currículum descargable (archivo en /public/cv). Dejar href en "" para ocultarlo. */
+  cv: {
+    href: "/cv/CV-Ezequiel-Gaona.pdf" as string,
+    fileName: "CV-Ezequiel-Gaona.pdf",
+    updated: "Noviembre 2026",
+  },
+
+  /** Foto de perfil (archivo en /public/profile). */
+  photo: {
+    src: "/profile/ezequiel-gaona.webp",
+    alt: "Foto de Ezequiel Gaona",
+    width: 900,
+    height: 1125,
   },
 
   /**
@@ -81,7 +91,7 @@ export const site = {
 
 export const about = {
   paragraphs: [
-    "Soy Ezequiel Gaona, desarrollador de software en formación, interesado en crear soluciones tecnológicas que resuelvan problemas reales.",
+    "Soy Ezequiel Gaona, Técnico en Programación e Innovación Tecnológica, interesado en crear soluciones tecnológicas que resuelvan problemas reales.",
     "Me gusta trabajar en proyectos que combinan programación, análisis de datos, automatización e inteligencia artificial.",
     "Busco seguir creciendo profesionalmente y participar en equipos donde pueda aportar ideas, aprender y desarrollar soluciones de impacto.",
   ],
@@ -93,5 +103,10 @@ export const about = {
     "Ciencia y análisis de datos",
     "Automatización de procesos",
     "Soluciones para empresas y PyMEs",
+  ],
+  languages: [
+    { name: "Español", level: "Nativo" },
+    { name: "Inglés", level: "A2" },
+    { name: "Portugués", level: "Básico" },
   ],
 } as const;

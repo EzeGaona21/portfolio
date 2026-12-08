@@ -1,14 +1,14 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  FORMACIÓN — archivo central
+ *  FORMACIÓN Y EXPERIENCIA — archivo central
  * ─────────────────────────────────────────────────────────────
- *  Campos opcionales (se ocultan si están vacíos):
- *  - institution: institución que dictó el curso.
- *  - period: período (ej. "2023 — 2025"). No se inventan fechas.
+ *  Datos tomados del CV (public/cv). Campos opcionales (se ocultan si están vacíos):
+ *  - institution: institución / empresa.
+ *  - period: período (ej. "2023 — 2025").
  *  - credentialUrl: enlace a la credencial / certificado, si existe.
  */
 
-export type EducationKind = "degree" | "course";
+export type EducationKind = "degree" | "work" | "course";
 
 export type EducationItem = {
   id: string;
@@ -18,6 +18,7 @@ export type EducationItem = {
   status?: string;
   period?: string;
   description?: string;
+  highlights?: string[];
   credentialUrl?: string;
 };
 
@@ -25,28 +26,37 @@ export const education: EducationItem[] = [
   {
     id: "tecnicatura",
     kind: "degree",
-    title: "Tecnicatura en Programación e Innovación Tecnológica",
-    institution: "Instituto Incade",
-    status: "Próximo a finalizar",
-    description:
-      "Formación en desarrollo de software, programación e innovación tecnológica.",
+    title: "Técnico en Programación e Innovación Tecnológica",
+    institution: "Instituto INCADE · Posadas, Misiones",
+    status: "Finalizado",
+    period: "2024 — 2026",
+    description: "Formación en desarrollo de software, programación e innovación tecnológica.",
   },
   {
-    id: "python-ciencia-datos",
-    kind: "course",
-    title: "Python para Ciencia de Datos",
-    description: "Uso de Python aplicado al análisis y la ciencia de datos.",
+    id: "farmacia-mercantil",
+    kind: "work",
+    title: "Vendedor / Atención al cliente",
+    institution: "Farmacia Mercantil · Posadas, Misiones",
+    period: "2023 — 2025",
+    highlights: [
+      "Atención y asesoramiento personalizado a clientes.",
+      "Gestión de caja diaria: cobros, registro de ventas y medios de pago.",
+      "Control de stock y reposición de mercadería.",
+    ],
   },
   {
-    id: "data-analytics",
+    id: "python-data",
     kind: "course",
-    title: "Data Analytics",
-    description: "Fundamentos de análisis de datos.",
+    title: "Python para Ciencia de Datos & Data Analytics",
+    institution: "Silicón Misiones",
+    period: "2024",
+    description: "Python aplicado al análisis y la ciencia de datos.",
   },
   {
     id: "auxiliar-farmacia",
     kind: "course",
-    title: "Auxiliar de Farmacia",
-    description: "Formación complementaria en el ámbito farmacéutico.",
+    title: "Curso de Auxiliar de Farmacia",
+    institution: "Instituto La FAE",
+    period: "2023",
   },
 ];

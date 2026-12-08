@@ -1,4 +1,3 @@
-import { Camera, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { ProjectMockup } from "@/components/mockups/ProjectMockup";
 import type { Project } from "@/data/projects";
@@ -13,43 +12,21 @@ export function getCoverKind(project: Project): CoverKind {
   return "illustration";
 }
 
-/** Etiqueta que distingue capturas reales de imágenes conceptuales. */
-export function CoverBadge({ kind, className }: { kind: CoverKind; className?: string }) {
-  if (kind === "illustration") return null;
-  const concept = kind === "concept";
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[0.65rem] font-medium uppercase tracking-[0.12em] backdrop-blur-md",
-        concept
-          ? "border-violet/40 bg-ink/75 text-[#c4b5fd]"
-          : "border-success/40 bg-ink/75 text-success",
-        className,
-      )}
-    >
-      {concept ? <Sparkles size={12} aria-hidden /> : <Camera size={12} aria-hidden />}
-      {concept ? "Concepto visual" : "Captura real"}
-    </span>
-  );
-}
-
 /**
  * Portada del proyecto, por prioridad:
- * 1. Captura real (`project.images[0]`).
- * 2. Mockup conceptual (`project.mockup`), rotulado como concepto y con marca de agua.
- * 3. Ilustración generativa abstracta (`project.visual`).
+ * 1. Captura (`project.images[0]`), salvo `cover: "concept"`.
+ * 2. Ilustración de presentación (`project.mockup`).
+ * 3. Ilustración abstracta (`project.visual`).
  */
 export function ProjectCover({
   project,
   className,
   priority = false,
-  showBadge = true,
   sizes = "(min-width: 1024px) 560px, 100vw",
 }: {
   project: Project;
   className?: string;
   priority?: boolean;
-  showBadge?: boolean;
   sizes?: string;
 }) {
   const rgb = hexToRgbChannels(project.accent);
@@ -61,7 +38,6 @@ export function ProjectCover({
       className={cn("relative isolate overflow-hidden bg-ink-2", className)}
       style={{ ["--accent" as string]: rgb }}
     >
-      {showBadge && <CoverBadge kind={kind} className="absolute left-3 top-3 z-20" />}
       {kind === "concept" && project.mockup ? (
         <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
           <ProjectMockup kind={project.mockup} />
